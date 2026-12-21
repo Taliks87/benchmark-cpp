@@ -1,0 +1,79 @@
+{
+	"version": 6,
+	"configurePresets": [
+		{
+			"name": "base",
+			"hidden": true,
+			"generator": "Ninja",
+			"cacheVariables": {
+				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+				"CMAKE_BUILD_TYPE": "Debug"
+			}
+		},
+		{
+			"name": "windows-clang",
+			"displayName": "Windows clang",
+			"inherits": "base",
+			"binaryDir": "${sourceDir}/build/windows-clang",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "clang",
+				"CMAKE_CXX_COMPILER": "clang++",
+				"CMAKE_C_FLAGS_DEBUG": "-g -gdwarf",
+				"CMAKE_CXX_FLAGS_DEBUG": "-g -gdwarf",
+				"CMAKE_EXE_LINKER_FLAGS_DEBUG": "-g -gdwarf"
+			}
+		},
+		{
+			"name": "windows-clang-release",
+			"displayName": "Windows clang Release",
+			"inherits": "windows-clang",
+			"binaryDir": "${sourceDir}/build/windows-clang-release",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "windows-clang",
+			"configurePreset": "windows-clang"
+		},
+		{
+			"name": "windows-clang-release",
+			"configurePreset": "windows-clang-release"
+		}
+	],
+	"workflowPresets": [
+		{
+			"name": "windows-clang",
+			"steps": [
+				{
+					"type": "configure",
+					"name": "windows-clang"
+				},
+				{
+					"type": "build",
+					"name": "windows-clang"
+				}
+			]
+		},
+		{
+			"name": "windows-clang-release",
+			"steps": [
+				{
+					"type": "configure",
+					"name": "windows-clang-release"
+				},
+				{
+					"type": "build",
+					"name": "windows-clang-release"
+				}
+			]
+		}
+	]
+}

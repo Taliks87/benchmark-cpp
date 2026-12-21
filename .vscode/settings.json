@@ -1,0 +1,15 @@
+{
+	"cmake.useCMakePresets": "always",
+	"cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+	"C_Cpp.intelliSenseEngine": "disabled",
+	"clangd.arguments": [
+		"--compile-commands-dir=${workspaceFolder}",
+		"--header-insertion=never",
+		"--background-index"
+	],
+	"clangd.checkUpdates": false,
+	"editor.formatOnSave": true,
+	"[cpp]": {
+		"editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+	}
+}
